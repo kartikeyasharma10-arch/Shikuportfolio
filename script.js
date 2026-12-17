@@ -44,6 +44,12 @@
   menuToggle?.addEventListener("click", openMenu);
   menuClose?.addEventListener("click", closeMenu);
   qsa(".menu-panel a").forEach(a => a.addEventListener("click", closeMenu));
+  // tapping the page outside the side bar closes it
+  document.addEventListener("click", e => {
+    if (!menu?.classList.contains("open")) return;
+    if (menu.contains(e.target) || menuToggle?.contains(e.target) || e.target.closest("#mTabMore")) return;
+    closeMenu();
+  });
 
   // ---------- Custom cursor ----------
   const cursor = qs(".cursor");
@@ -178,7 +184,7 @@
     if (role) role.textContent = c.role;
     if (gallery) {
       const pages = Array.from({length:c.pageCount}, (_,i) => String(i+1).padStart(2,"0"));
-      gallery.innerHTML = pages.map((p,i) => `<figure class="lookbook-page"><img loading="lazy" decoding="async" src="${c.lookbookDir}/${p}.webp?v=20261217e" alt="${c.title} lookbook, page ${i+1} of ${c.pageCount}"><figcaption>${String(i+1).padStart(2,"0")} / ${String(c.pageCount).padStart(2,"0")}</figcaption></figure>`).join("");
+      gallery.innerHTML = pages.map((p,i) => `<figure class="lookbook-page"><img loading="lazy" decoding="async" src="${c.lookbookDir}/${p}.webp?v=20261217f" alt="${c.title} lookbook, page ${i+1} of ${c.pageCount}"><figcaption>${String(i+1).padStart(2,"0")} / ${String(c.pageCount).padStart(2,"0")}</figcaption></figure>`).join("");
     }
 
     lastFocus = document.activeElement;
