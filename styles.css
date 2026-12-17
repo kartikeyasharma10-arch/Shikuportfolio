@@ -1269,3 +1269,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
 @media(max-width:600px){.f-xxl{font-size:clamp(32px,10vw,44px)}.f-xl{font-size:clamp(28px,8.6vw,38px)}.f-l{font-size:clamp(24px,7.2vw,32px)}.cw-feat li span{font-size:7px}.cw-mq{margin-top:28px}}
+/* compact collab wall */
+.f-xxl{font-size:clamp(28px,4.4vw,70px)}.f-xl{font-size:clamp(24px,3.4vw,54px)}.f-l{font-size:clamp(20px,2.5vw,40px)}
+.cw-feat{gap:0}.cw-feat li{line-height:1.12;padding-right:.45em}
+.cw-mq{margin-top:20px;padding:11px 0}.collab-wall{margin-top:44px}.cw-head{margin-bottom:14px}
+@media(max-width:600px){.f-xxl{font-size:clamp(24px,7.4vw,32px)}.f-xl{font-size:clamp(21px,6.4vw,28px)}.f-l{font-size:clamp(18px,5.4vw,24px)}.cw-mq{margin-top:14px}.collab-wall{margin-top:24px!important}}
