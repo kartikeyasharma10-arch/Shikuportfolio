@@ -1,0 +1,30 @@
+# Netlify settings: static site, no build step.
+[build]
+  publish = "."
+
+# The page and its scripts/styles are re-checked on every visit, so an update shows on the next refresh.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Images and videos can be cached for a day.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Keep internal notes off the public site.
+[[redirects]]
+  from = "/CONTENT_REVIEW.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
