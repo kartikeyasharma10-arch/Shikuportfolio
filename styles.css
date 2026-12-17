@@ -609,8 +609,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
   .about-final-shell{padding:44px 20px 40px!important;gap:20px!important}
   .about-final-portrait{max-width:62%!important}
   .about-final-portrait img{width:100%;height:auto;max-height:300px;object-fit:cover;object-position:center top}
-  .about-final h2{font-size:clamp(24px,7.4vw,30px)!important;line-height:1.1!important;margin:8px 0 12px!important}
-  .about-final p{font-size:13px!important;line-height:1.6!important}
+  .about-final .about-name{font-size:clamp(44px,15vw,60px)!important;line-height:.95!important;margin:6px 0 8px!important}
+  .about-final .about-line{font-size:13.5px!important;line-height:1.55!important}
   .about-role-strip{gap:6px!important;margin:14px 0!important}.about-role-strip span{font-size:9px!important;padding:6px 10px!important}
   /* collections */
   .collection-art{height:52svh!important}
@@ -896,4 +896,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
   .ig-more{padding:6px 8px!important}
   .masoom-embed-card{gap:0!important}
   .masoom-embed-card>a:last-child{padding:5px 2px 1px!important;min-height:0!important}
+}
+
+/* About: minimal. Name, one line of role, one sentence, two links. */
+.about-final-copy .about-name{font-family:"Italiana",serif;font-weight:400;font-size:clamp(56px,7.4vw,118px);line-height:.94;letter-spacing:-.03em;margin:14px 0 18px;max-width:none}
+.about-final-copy .about-role{margin:0 0 30px;font:500 11px/1.4 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6f6a60}
+.about-final-copy .about-line{margin:0;max-width:430px;font:400 16px/1.7 "DM Sans",sans-serif;color:#4f4b43}
+.about-final-copy .about-actions{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}
+@media(max-width:900px){.about-final-copy .about-name{font-size:clamp(48px,13vw,84px)}.about-final-copy .about-role{margin-bottom:18px}.about-final-copy .about-actions{margin-top:22px}}
+@media(max-width:600px){
+  .about-final,.about-final-shell{min-height:0!important}
+  .about-final-shell{align-items:start!important;gap:16px!important;padding:64px 20px 36px!important}
+  .about-final-copy .about-actions{flex-direction:row!important;align-items:center!important;gap:22px!important;margin-top:16px!important}
+  .about-final-portrait{max-width:56%!important}
 }
