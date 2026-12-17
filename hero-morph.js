@@ -53,7 +53,7 @@
     const vw = rows[0].first.getBoundingClientRect().width;
     // J sits right after V in the final monogram
     m = { x0, y0, s, lh, vw,
-          x1: w.left, y1: w.top + w.height / 2 - (lh * s) / 2,
+          x1: w.left + parseFloat(mcs.paddingLeft || 0), y1: w.top + w.height / 2 - (lh * s) / 2,
           dist: Math.max(260, window.innerHeight * 0.5) };
     update();
   }
