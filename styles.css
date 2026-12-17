@@ -921,3 +921,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 @media(max-width:600px){.site-header{padding:12px 14px!important}.wordmark{padding:6px 14px 8px!important}.menu-toggle{min-width:46px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center}.menu-toggle span{width:20px}}
 @media(max-width:1100px){.menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center}}
 @media(min-width:1101px){.menu-toggle{display:none!important}}
+
+/* ===== Header: just VJ and three bars, no backgrounds; ink flips white <-> black with the page behind ===== */
+.desktop-nav{display:none!important}
+.site-header{padding:20px 4vw!important}
+.wordmark,.menu-toggle{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;color:#fff!important;transition:color .3s ease}
+.wordmark.ink-dark,.menu-toggle.ink-dark{color:#111!important}
+.wordmark{padding:4px 2px!important;font-size:30px}
+.menu-toggle{display:flex!important;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding:10px 0 10px 10px!important;min-width:44px;min-height:44px;cursor:pointer}
+.menu-toggle span{display:block;width:30px;height:1.5px;background:currentColor;margin:0!important;transition:width .3s ease}
+.menu-toggle span:nth-child(2){width:22px}.menu-toggle span:nth-child(3){width:30px}
+.menu-toggle:hover span:nth-child(2){width:30px}
+@media(max-width:600px){.site-header{padding:14px 18px!important}.menu-toggle span{width:26px}.menu-toggle span:nth-child(2){width:19px}.menu-toggle span:nth-child(3){width:26px}.wordmark{padding:4px 2px!important}}
