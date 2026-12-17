@@ -1,0 +1,102 @@
+/* Interactive experience: the garment journey (scroll story), the retail network explorer. */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. Garment journey ---------- */
+  const jn = $(".journey");
+  if (jn) {
+    const steps = $$(".jn-step", jn), imgs = $$(".jn-img", jn), dots = $$(".jn-dot", jn);
+    const bar = $(".jn-bar i", jn), big = $(".jn-bignum", jn), tagT = $(".jn-tag-t", jn), tagC = $(".jn-tag-c", jn);
+    const names = dots.map(d => $("span", d).textContent);
+    const counted = new Set();
+
+    const count = el => {
+      const to = parseFloat(el.dataset.to), suf = el.dataset.suf || "";
+      if (reduce) { el.textContent = to + suf; return; }
+      const t0 = performance.now(), dur = 1100;
+      const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(tick); };
+      el.textContent = "0" + suf; requestAnimationFrame(tick);
+    };
+
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return; cur = i;
+      steps.forEach((s, k) => s.classList.toggle("on", k === i));
+      imgs.forEach((m, k) => m.classList.toggle("on", k === i));
+      dots.forEach((d, k) => { d.classList.toggle("on", k === i); d.classList.toggle("done", k < i); });
+      if (bar) bar.style.transform = `scaleY(${(i + 1) / steps.length})`;
+      if (big) { big.classList.remove("pop"); void big.offsetWidth; big.textContent = String(i + 1).padStart(2, "0"); big.classList.add("pop"); }
+      if (tagT) tagT.textContent = names[i];
+      if (tagC) tagC.textContent = `${String(i + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`;
+      if (!counted.has(i)) { counted.add(i); $$(".cnt", steps[i]).forEach(count); }
+    };
+    set(0);
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.i); });
+      }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+      steps.forEach(s => io.observe(s));
+    }
+    dots.forEach(d => d.addEventListener("click", () => {
+      const s = steps[+d.dataset.i];
+      s.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }));
+
+    // gentle parallax on the picture frame
+    const frame = $(".jn-frame", jn);
+    if (frame && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      frame.addEventListener("mousemove", e => {
+        const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        imgs.forEach(m => { m.style.translate = `${x * -14}px ${y * -14}px`; });
+      });
+      frame.addEventListener("mouseleave", () => imgs.forEach(m => { m.style.translate = "0 0"; }));
+    }
+    // phones: count each card up when it comes into view
+    if (window.matchMedia("(max-width: 900px)").matches && "IntersectionObserver" in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { const i = +e.target.dataset.i; if (!counted.has(i)) { counted.add(i); $$(".cnt", e.target).forEach(count); } io2.unobserve(e.target); }
+      }), { threshold: .4 });
+      steps.forEach(s => io2.observe(s));
+    }
+  }
+
+  /* ---------- 2. Retail network explorer ---------- */
+  const grid = $(".re-grid"), list = $("#reCities"), cnt = $("#reCount");
+  if (grid && list) {
+    const figs = $$("figure", grid);
+    const cityMap = new Map();
+    figs.forEach(f => {
+      const cap = ($("figcaption span", f)?.textContent || "").trim();
+      const cities = /retail partner/i.test(cap) ? [] : cap.split("·").map(x => x.trim()).filter(Boolean);
+      f.dataset.cities = cities.join("|");
+      cities.forEach(c => cityMap.set(c, (cityMap.get(c) || 0) + 1));
+    });
+    const cities = [...cityMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const make = (label, n, key) => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.dataset.k = key; b.innerHTML = `<span class="re-name">${label}</span><span class="re-n">${n}</span>`;
+      li.append(b); list.append(li); return b;
+    };
+    const all = make("All stores", figs.length, "");
+    const btns = [all, ...cities.map(([c, n]) => make(c, n, c))];
+    const apply = key => {
+      btns.forEach(b => b.classList.toggle("on", b.dataset.k === key));
+      let n = 0;
+      figs.forEach(f => {
+        const hit = !key || f.dataset.cities.split("|").includes(key);
+        f.classList.toggle("dim", !hit); if (hit) n++;
+      });
+      grid.classList.toggle("filtered", !!key);
+      if (cnt) cnt.innerHTML = key ? `<b>${key}</b><span>${n} ${n === 1 ? "store" : "stores"}</span>` : `<b>Everywhere</b><span>${figs.length} stores shown</span>`;
+    };
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    btns.forEach(b => {
+      b.addEventListener("click", () => apply(b.dataset.k));
+      if (canHover) b.addEventListener("mouseenter", () => apply(b.dataset.k));
+    });
+    apply("");
+  }
+})();
