@@ -1298,3 +1298,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 .ap-ph.pol img{inset:3.5% 3.5% 11%;width:93%;height:85.5%}
 .ap-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,#fff 0,rgba(255,255,255,.92) 40%,rgba(255,255,255,.35) 100%)}
 .about-final-portrait:hover img{transform:none!important}
+/* About slide: plain white */
+.about-final{background:#fff!important}
+.about-final-bg{display:none!important}
+.about-final-portrait{background:#fff!important}
