@@ -100,3 +100,7 @@
     apply("");
   }
 })();
+
+(function(){var n=document.querySelectorAll('.xp-node'),p=document.querySelectorAll('.xp-panel');if(!n.length)return;
+function go(i){n.forEach(function(x,k){x.classList.toggle('on',k==i)});p.forEach(function(x,k){x.classList.toggle('on',k==i)})}
+n.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)go(+b.dataset.i)})})})();
