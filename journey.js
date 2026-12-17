@@ -104,3 +104,25 @@
 (function(){var n=document.querySelectorAll('.xp-node'),p=document.querySelectorAll('.xp-panel');if(!n.length)return;
 function go(i){n.forEach(function(x,k){x.classList.toggle('on',k==i)});p.forEach(function(x,k){x.classList.toggle('on',k==i)})}
 n.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)go(+b.dataset.i)})})})();
+
+/* scene behaviours */
+(function(){
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var jn=document.querySelector('.journey');if(!jn)return;
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var names=['Kurta set','Co-ord','Dress','Palazzo','Jacket','Saree','Lehenga'];
+  function build(el,k){
+    var t=['Store A','Store B','Store C','Store D'][k]+'_review.xlsx',h='<div class="sh-t">'+t+'</div><div class="sh-c"><span>Style</span><span>Units</span><span>Sell-thru</span><span>Stock</span></div>';
+    for(var i=0;i<7;i++){var u=Math.round(8+rnd()*90),s=Math.round(18+rnd()*72),st=Math.round(4+rnd()*50);
+      h+='<div class="sh-r"><span>'+names[(i+k)%7]+' '+String(i+1).padStart(2,'0')+'</span><span>'+u+'</span><span><i class="bar" style="width:'+s+'%"></i><em class="'+(s<35?'lo':'')+'">'+s+'%</em></span><span>'+st+'</span></div>'}
+    el.innerHTML=h}
+  function init(root){
+    $$('.sheet',root).forEach(function(s){build(s,+s.dataset.s)});
+    $$('.ba',root).forEach(function(b){var r=b.querySelector('.ba-r');r.addEventListener('input',function(){b.style.setProperty('--p',r.value+'%')})});
+  }
+  init(jn);
+  if(window.matchMedia('(max-width:900px)').matches){
+    var scenes=$$('.jn-scene',jn);
+    $$('.jn-step',jn).forEach(function(st,i){var c=scenes[i].cloneNode(true);c.classList.add('jn-scene-m','on');st.insertBefore(c,st.firstChild);init(c)});
+  }
+})();
