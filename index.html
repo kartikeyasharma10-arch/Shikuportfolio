@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261217q" />
+  <link rel="stylesheet" href="styles.css?v=20261217r" />
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -333,30 +333,58 @@
 </section>
 
 <!-- FASHION TECH -->
-<section class="fashion-tech section" id="fashion-tech">
-  <div class="section-head tech-head-final">
-    <div><div class="section-kicker">06 / Fashion Tech</div><h2>Turning styling intuition into systems.</h2></div>
-    <p>AI-assisted personalization and decision tools developed from real customer behaviour, returns, measurements and styling feedback at The Mad Dresser — and implemented in the business.</p>
+<section class="fashion-tech ft-app" id="fashion-tech" aria-labelledby="ftHeading">
+  <div class="ft-head">
+    <div class="section-kicker">06 / Fashion Tech</div>
+    <h2 id="ftHeading">Form, decoded.</h2>
+    <p class="ft-sub">A styling tool I built. Move the sliders and try it.</p>
   </div>
-
-  <div class="tech-grid tech-grid-final">
-    <article class="tech-card reveal">
-      <span>01 / Personalization & Decision Intelligence</span>
-      <h3>Body Type Relationship Matrix</h3>
-      <p>Designed and implemented a structured decision framework using bust, waist and hip measurements to classify body shape, then connect that classification to a styling-compatibility matrix for more consistent garment recommendations.</p>
-      <ul><li>Built from real client behaviour, return reasons and the alternate styles customers ultimately kept.</li><li>Used the gap between perceived body shape and measurement-derived classification as a styling insight.</li><li>Converted subjective stylist judgement into a more scalable, data-backed recommendation framework.</li><li>Supported more inclusive product positioning by mapping silhouettes against real customer body diversity.</li></ul>
-      <div class="tech-flow">Measurements › Body Type › Compatibility Matrix › Ranked Recommendations</div>
-    </article>
-    <article class="tech-card reveal">
-      <span>02 / Fit &amp; Sizing Intelligence</span>
-      <h3>Ease Type Calculator</h3>
-      <p>Developed a fit-intelligence tool that connected customer body measurements, body type and preferred fit with garment ease, helping stylists translate qualitative fit language into more consistent selection.</p>
-      <ul><li>Expanded the fit vocabulary from fitted / relaxed / oversized to fitted / relaxed / loose / oversized.</li><li>Connected the customer’s preferred fit with a recommended fit for their body type and a silhouette-suitability check.</li><li>Bridged subjective styling interpretation with objective measurement-based decision-making.</li></ul>
-      <div class="ease-table"><div><span>Fitted</span><b>+2&quot;</b></div><div><span>Relaxed</span><b>+4&quot;</b></div><div><span>Loose</span><b>+6&quot;</b></div><div><span>Oversized</span><b>+8&quot;</b></div></div>
-      <div class="tech-flow">Body measurements › Body type › Recommended fit › Preferred fit › Ease › Garment selection</div>
-    </article>
+  <div class="ft-window">
+    <div class="ft-bar"><i></i><i></i><i></i><span>whatfitsyoubest</span></div>
+    <div class="ft-tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" aria-selected="true" data-tab="matrix">Body Type Matrix</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="ease">Ease Type</button>
+    </div>
+    <div class="ft-body">
+      <div class="ft-fig">
+        <svg id="ftSvg" viewBox="0 0 340 560" role="img" aria-label="Silhouette that changes with your measurements">
+          <defs><linearGradient id="ftg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#98493a" stop-opacity=".22"/><stop offset="1" stop-color="#98493a" stop-opacity=".06"/></linearGradient></defs>
+          <path id="ftGarment" class="ft-garment" d=""/>
+          <path id="ftBody" class="ft-bodyp" d=""/>
+          <circle cx="170" cy="40" r="25" class="ft-head"/>
+          <g id="ftGuides"></g>
+        </svg>
+      </div>
+      <div class="ft-ctrl">
+        <div class="ft-sliders">
+          <label class="ft-s"><span>Bust / chest</span><b id="vB">34</b><input id="iB" type="range" min="28" max="50" step="1" value="34"></label>
+          <label class="ft-s"><span>Waist</span><b id="vW">28</b><input id="iW" type="range" min="22" max="46" step="1" value="28"></label>
+          <label class="ft-s"><span>Hips</span><b id="vH">38</b><input id="iH" type="range" min="30" max="54" step="1" value="38"></label>
+        </div>
+        <div class="ft-view" data-view="matrix">
+          <div class="ft-res-top">
+            <div><span class="ft-k">Profile</span><div id="ftShape" class="ft-shape">Hourglass</div></div>
+            <div class="ft-stats" id="ftStats"></div>
+          </div>
+          <p id="ftDesc" class="ft-desc"></p>
+          <div class="ft-k ft-mk">Silhouette compatibility</div>
+          <div id="ftRecs" class="ft-recs"></div>
+        </div>
+        <div class="ft-view" data-view="ease" hidden>
+          <span class="ft-k">Preferred fit</span>
+          <div class="ft-seg" id="ftSeg" role="radiogroup" aria-label="Preferred fit">
+            <button type="button" role="radio" aria-checked="false" data-e="2">Fitted <b>+2&quot;</b></button>
+            <button type="button" role="radio" aria-checked="true" data-e="4">Relaxed <b>+4&quot;</b></button>
+            <button type="button" role="radio" aria-checked="false" data-e="6">Loose <b>+6&quot;</b></button>
+            <button type="button" role="radio" aria-checked="false" data-e="8">Oversized <b>+8&quot;</b></button>
+          </div>
+          <div class="ft-ease-read" id="ftEase"></div>
+          <p class="ft-desc">Body measurement plus ease gives the garment measurement. The dashed outline shows the garment around you.</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="tech-note">Presented as implemented frameworks developed at The Mad Dresser. The original datasets and full algorithms are proprietary and are not reproduced here.</p>
+  <p class="tech-note">A demo of my own app. Body-shape groups are simplified proportion groupings for styling exploration, not judgments of any body. The original datasets and full algorithms from The Mad Dresser are proprietary and are not reproduced here.</p>
 </section>
 
 <!-- EXPERIENCE -->
@@ -422,10 +450,11 @@
 </section>
   </main>
 
-<script src="script.js?v=20261217q"></script>
-<script src="hero-morph.js?v=20261217q"></script>
-<script src="phone-lite.js?v=20261217q"></script>
-<script src="journey.js?v=20261217q"></script>
-<script src="header-tone.js?v=20261217q"></script>
+<script src="script.js?v=20261217r"></script>
+<script src="hero-morph.js?v=20261217r"></script>
+<script src="phone-lite.js?v=20261217r"></script>
+<script src="journey.js?v=20261217r"></script>
+<script src="fitapp.js?v=20261217r"></script>
+<script src="header-tone.js?v=20261217r"></script>
 </body>
 </html>
