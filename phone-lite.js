@@ -7,7 +7,7 @@
 
   const CLAMP = [
     ".merch-final-head > p", ".retail-title-row p", ".exhibition-heading p",
-    ".influencer-role-copy > p", ".masoom-feature-copy p", ".instagram-final p", ".tech-head-final > p",
+    ".instagram-final p", ".tech-head-final > p",
     ".exp-note", ".process-role p", ".tech-note"
   ];
 

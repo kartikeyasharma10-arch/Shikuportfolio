@@ -956,3 +956,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
   .pr-lists{gap:20px}
   .pr-col li{font-size:21px;padding:9px 0 10px}
 }
+
+/* Marketing & PR: one short line, then Masoom Minawala as the hero */
+.influencer-head-final .influencer-role-copy{margin:14px 0 0!important}
+.pr-short{margin:0;font:400 clamp(15px,1.3vw,19px)/1.5 "DM Sans",sans-serif;color:#d0cbc1;letter-spacing:.01em}
+.influencer-head-final{margin-bottom:26px!important}
+.masoom-feature{margin:2vh 2.2vw 0!important;padding:4.2vw 4.4vw!important;grid-template-columns:.9fr 1.1fr!important;gap:4vw!important}
+.masoom-feature-copy h3{font-size:clamp(46px,5.6vw,92px)!important;line-height:.96!important;margin:18px 0 24px!important}
+.masoom-feature-copy p{font-size:15px!important;line-height:1.75!important;max-width:480px!important}
+.masoom-embeds{gap:16px!important}
+@media(max-width:900px){.masoom-feature{grid-template-columns:1fr!important;padding:30px 20px!important}.masoom-feature-copy h3{font-size:clamp(34px,9vw,56px)!important}}
+@media(max-width:600px){.masoom-feature{margin:10px 2vw 0!important;padding:16px 14px 14px!important}.masoom-feature-copy h3{font-size:25px!important}.pr-short{font-size:14px}}
+.masoom-feature-copy .masoom-who{margin:0 0 12px!important;padding:12px 0 12px 16px;border-left:2px solid #7b5c50;font-size:15px!important;line-height:1.6!important;color:#3d3a33!important;max-width:480px}
+.masoom-feature-copy .masoom-who b{font-weight:600;color:#26271f}
+.masoom-feature-copy .masoom-about{margin:0 0 6px!important}
+@media(max-width:600px){.masoom-feature-copy .masoom-who{font-size:13px!important;padding:8px 0 8px 12px;margin:0 0 8px!important}}
