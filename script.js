@@ -184,7 +184,7 @@
     if (role) role.textContent = c.role;
     if (gallery) {
       const pages = Array.from({length:c.pageCount}, (_,i) => String(i+1).padStart(2,"0"));
-      gallery.innerHTML = pages.map((p,i) => `<figure class="lookbook-page"><img loading="lazy" decoding="async" src="${c.lookbookDir}/${p}.webp?v=20261217f" alt="${c.title} lookbook, page ${i+1} of ${c.pageCount}"><figcaption>${String(i+1).padStart(2,"0")} / ${String(c.pageCount).padStart(2,"0")}</figcaption></figure>`).join("");
+      gallery.innerHTML = pages.map((p,i) => `<figure class="lookbook-page"><img loading="lazy" decoding="async" src="${c.lookbookDir}/${p}.webp?v=20261217h" alt="${c.title} lookbook, page ${i+1} of ${c.pageCount}"><figcaption>${String(i+1).padStart(2,"0")} / ${String(c.pageCount).padStart(2,"0")}</figcaption></figure>`).join("");
     }
 
     lastFocus = document.activeElement;
@@ -256,13 +256,31 @@
   };
 
   const activeKey = () => qs(".coll-item.active")?.dataset.collection;
+  // The list shifts when a dropdown opens; that must not make the name now under a resting cursor open too.
+  // So a hover only counts if the mouse has really moved since the last dropdown opened.
+  let pointerMoved = true, anchorX = 0, anchorY = 0;
+  document.addEventListener("mousemove", e => {
+    if (Math.abs(e.clientX - anchorX) + Math.abs(e.clientY - anchorY) > 6) pointerMoved = true;
+  }, { passive: true });
+  const markOpened = (x, y) => { pointerMoved = false; anchorX = x; anchorY = y; };
+  let lastX = 0, lastY = 0;
+  document.addEventListener("mousemove", e => { lastX = e.clientX; lastY = e.clientY; }, { passive: true });
   qsa(".collection-tab-final").forEach(tab => {
     const key = tab.dataset.collection;
     // hovering (or keyboard focus) previews the picture; clicking opens the dropdown
-    tab.addEventListener("mouseenter", () => showImage(key));
+    // with a mouse, hovering opens the dropdown by itself (a short delay avoids flicker when passing over names)
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let hoverTimer = null;
+    tab.addEventListener("mouseenter", () => {
+      if (!canHover.matches) return showImage(key);
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { if (pointerMoved) { activateCollection(key); markOpened(lastX, lastY); } }, 110);
+    });
+    tab.addEventListener("mouseleave", () => clearTimeout(hoverTimer));
     tab.addEventListener("focus", () => showImage(key));
     tab.addEventListener("click", () => {
       const item = tab.closest(".coll-item");
+      if (canHover.matches) { clearTimeout(hoverTimer); activateCollection(key); return; }   // mouse: clicking never folds it shut
       if (item.classList.contains("active")) {
         // second click folds the panel; the picture stays
         item.classList.remove("active");
