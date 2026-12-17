@@ -1289,3 +1289,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
   .re-grid img{height:70px!important}
 }
 @media(max-width:900px){.re-grid img{height:52px!important;padding:6px!important}.re-grid figcaption{padding:5px 6px!important}}
+/* about portrait: looks up, then turns to the camera, on a loop */
+.about-final-portrait{position:relative}
+.about-final-portrait img{position:absolute;inset:0;object-position:50% 30%!important;animation:apzoom 9s ease-in-out infinite}
+.about-final-portrait:hover img{transform:none!important}
+.about-final-portrait .ap-b{opacity:0;animation:apturn 9s ease-in-out infinite,apzoom 9s ease-in-out infinite}
+@keyframes apturn{0%,36%{opacity:0}48%,84%{opacity:1}96%,100%{opacity:0}}
+@keyframes apzoom{0%,100%{scale:1}50%{scale:1.025}}
+@media(prefers-reduced-motion:reduce){.about-final-portrait img{animation:none!important}.about-final-portrait .ap-b{opacity:1}}
