@@ -943,3 +943,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 .menu-panel a:hover{padding-left:8px!important}
 .menu-close{position:absolute!important;top:16px!important;right:18px!important;font-size:28px!important;line-height:1;color:#1b1a17!important;cursor:pointer;min-width:40px;min-height:40px}
 @media(max-width:600px){.menu-panel{width:min(230px,70vw)!important;padding:70px 22px 30px!important}.menu-panel a{font-size:21px!important;padding:8px 0!important}}
+
+/* PR & Marketing: just a clean list of what I handled, styled like the collections list */
+.influencer-head-final .influencer-role-copy{display:block!important;border:0!important;padding:0!important;margin:34px 0 0!important;max-width:none!important}
+.pr-lists{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
+.pr-label{display:block;margin:0 0 6px;font:500 10px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a9a396}
+.pr-col ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.pr-col li{font-family:"Italiana",serif;font-weight:400;font-size:clamp(22px,2.1vw,32px);line-height:1.1;padding:12px 0 13px;border-bottom:1px solid rgba(255,255,255,.14);color:#f2eee7;letter-spacing:-.005em}
+@media(max-width:900px){.pr-lists{grid-template-columns:1fr;gap:26px}}
+@media(max-width:600px){
+  .influencer-head-final .influencer-role-copy{margin-top:20px!important}
+  .pr-lists{gap:20px}
+  .pr-col li{font-size:21px;padding:9px 0 10px}
+}
