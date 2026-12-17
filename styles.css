@@ -1244,3 +1244,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 .sheet{width:44%}.sh-r span{padding:7px 6px}.sh-c span{padding:5px 0}
 .sc4 .chip{color:#4a3f33}
 .loop{right:auto;left:26%;width:48%;bottom:3%}
+/* experience panel: compact logo card instead of tall white slab */
+.xp-stage{min-height:400px}
+.xp-panel{grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important;align-content:start;padding:30px 34px 34px}
+.xp-panel img{width:210px!important;height:96px!important;padding:16px 20px!important;background:#fff;object-fit:contain!important;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.xp-copy{padding:26px 0 0!important}
+.xp-copy h3{font-size:clamp(34px,3.8vw,56px)}
+@media(max-width:900px){.xp-panel{padding:20px 18px 24px}.xp-panel img{width:170px!important;height:78px!important}.xp-copy{padding-top:18px!important}}
