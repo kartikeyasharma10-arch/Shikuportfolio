@@ -1289,10 +1289,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
   .re-grid img{height:70px!important}
 }
 @media(max-width:900px){.re-grid img{height:52px!important;padding:6px!important}.re-grid figcaption{padding:5px 6px!important}}
-/* about portrait: flip-book between the two poses (same face and chair size) */
-.about-final-portrait{position:relative}
-.about-final-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%!important}
+/* about portrait: photoshoot burst that ends on the final portrait */
+.about-final-portrait{position:relative;overflow:hidden;background:#d9c8b4;cursor:pointer}
+.ap-ph{position:absolute;inset:0;opacity:0;transform-origin:50% 50%;will-change:transform,opacity}
+.ap-ph:last-of-type{opacity:1}
+.ap-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:none}
+.ap-ph.pol{padding:3.5% 3.5% 11%;background:#f7f1e6;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.ap-ph.pol img{inset:3.5% 3.5% 11%;width:93%;height:85.5%}
+.ap-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,#fff 0,rgba(255,255,255,.92) 40%,rgba(255,255,255,.35) 100%)}
 .about-final-portrait:hover img{transform:none!important}
-.about-final-portrait .ap-b{opacity:0;animation:apstep 4.4s steps(1,end) infinite}
-@keyframes apstep{0%{opacity:0}36%{opacity:.5}40%{opacity:1}76%{opacity:1}80%{opacity:.5}84%{opacity:0}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.about-final-portrait .ap-b{animation:none;opacity:1}}

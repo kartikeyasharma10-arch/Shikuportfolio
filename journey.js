@@ -126,3 +126,29 @@ n.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)});b
     $$('.jn-step',jn).forEach(function(st,i){var c=scenes[i].cloneNode(true);c.classList.add('jn-scene-m','on');st.insertBefore(c,st.firstChild);init(c)});
   }
 })();
+
+/* about: photoshoot burst */
+(function(){
+  var box=document.querySelector('.about-final-portrait');if(!box||!box.animate)return;
+  var ph=[].slice.call(box.querySelectorAll('.ap-ph')),fl=box.querySelector('.ap-flash');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP=640,running=false,timers=[];
+  var plan=[{x:-16,r:-5,s0:.42,s1:.62},{x:15,r:4,s0:.5,s1:.7},{x:-9,r:-3,s0:.58,s1:.8},{x:0,r:0,s0:.7,s1:1}];
+  function flash(){fl.animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:360,easing:'ease-out'})}
+  function play(){
+    if(running)return;running=true;
+    ph.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});p.style.opacity=0;p.classList.toggle('pol',i<3)});
+    plan.forEach(function(pl,i){
+      timers.push(setTimeout(function(){
+        flash();var p=ph[i],last=i===3;
+        p.style.opacity=1;
+        p.animate([{transform:'translateX('+pl.x*1.8+'%) rotate('+pl.r*1.5+'deg) scale('+pl.s0+')'},{transform:'translateX('+pl.x+'%) rotate('+pl.r+'deg) scale('+pl.s1+')'}],{duration:STEP+(last?300:0),easing:last?'cubic-bezier(.2,.8,.2,1)':'ease-out',fill:'forwards'}).onfinish=function(){if(last){running=false;p.style.transform='none'}};
+        if(last){setTimeout(function(){p.classList.remove('pol');},STEP*.55);ph.slice(0,3).forEach(function(q){q.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards',delay:STEP*.4})})}
+      },i*STEP+(i?0:80)));
+    });
+  }
+  if(reduce)return;
+  ph.forEach(function(p,i){if(i<3)p.style.opacity=0});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();io.disconnect()}})},{threshold:.5});io.observe(box)}else play();
+  box.addEventListener('click',function(){if(!running)play()});
+})();
