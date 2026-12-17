@@ -1251,3 +1251,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #7b5c50;outline-offset:3p
 .xp-copy{padding:26px 0 0!important}
 .xp-copy h3{font-size:clamp(34px,3.8vw,56px)}
 @media(max-width:900px){.xp-panel{padding:20px 18px 24px}.xp-panel img{width:170px!important;height:78px!important}.xp-copy{padding-top:18px!important}}
+/* collab wall v2: featured names large, others in a slow ticker */
+.cw-feat{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em 0;color:#f2eee7}
+.cw-feat li{font-family:"Italiana",serif;font-weight:400;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;position:relative;cursor:default;transition:opacity .35s,color .35s,transform .45s cubic-bezier(.2,.8,.2,1);padding-right:.5em}
+.cw-feat li span{font:500 9px/1 "DM Sans",sans-serif;letter-spacing:.16em;color:#b59a7a;vertical-align:super;margin-right:.5em;opacity:.8}
+.cw-feat li::after{content:"";position:absolute;left:0;right:.5em;bottom:.04em;height:1px;background:#d9b88f;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cw-feat li:hover{color:#e8c79c;transform:translateY(-3px)}.cw-feat li:hover::after{transform:scaleX(1)}
+.cw-feat:hover li:not(:hover){opacity:.32}
+.f-xxl{font-size:clamp(40px,7.4vw,124px)}.f-xl{font-size:clamp(34px,5.6vw,92px)}.f-l{font-size:clamp(28px,4.2vw,70px)}
+.cw-mq{margin-top:44px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:16px 0;overflow:hidden;display:grid;gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;width:max-content;align-items:center;animation:mq 46s linear infinite}
+.mq.b .mq-t{animation-direction:reverse;animation-duration:54s}
+.cw-mq:hover .mq-t{animation-play-state:paused}
+.mq b{font:300 clamp(13px,1.3vw,18px)/1 "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cfc8ba;white-space:nowrap;transition:color .3s}
+.mq b:hover{color:#e8c79c}
+.mq i{width:5px;height:5px;margin:0 2.2em;background:#b59a7a;transform:rotate(45deg);opacity:.7;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
+@media(max-width:600px){.f-xxl{font-size:clamp(32px,10vw,44px)}.f-xl{font-size:clamp(28px,8.6vw,38px)}.f-l{font-size:clamp(24px,7.2vw,32px)}.cw-feat li span{font-size:7px}.cw-mq{margin-top:28px}}
